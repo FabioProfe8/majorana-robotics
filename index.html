@@ -90,7 +90,8 @@ nav button.act{color:var(--cy)}
 <nav><button class="act" data-t="0"><span>⚽</span>Calcio</button><button data-t="1"><span>🥊</span>Sumo</button><button data-t="2"><span>🤖</span>Autonome</button></nav>
 <div id="toast"></div>
 <script>
-const SERV = 0xFFE0, CHR = 0xFFE1;
+// CORREZIONE 1: UUID completi (Bluefy non accetta i numeri corti 0xFFE0 / 0xFFE1)
+const SERV = "0000ffe0-0000-1000-8000-00805f9b34fb", CHR = "0000ffe1-0000-1000-8000-00805f9b34fb";
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 let dev = null, ch = null, q = Promise.resolve(), modo = "0", tab = 0, t0 = null, tmr = null;
 
@@ -129,7 +130,8 @@ async function connetti(nome) {
     stato("on", n); modo = "0"; if (tab === 0) scrivi("0");
   } catch (e) {
     ch = null; stato("off");
-    toast(e.name === "NotFoundError" ? "Nessun robot scelto." : "Connessione non riuscita: " + e.message);
+    // CORREZIONE 2: mostra sempre un testo, anche se e.message è vuoto
+    toast(e.name === "NotFoundError" ? "Nessun robot scelto." : "Connessione non riuscita: " + (e.message || e.name || String(e)));
   }
 }
 async function scollega() { if (dev && dev.gatt.connected) dev.gatt.disconnect(); }
